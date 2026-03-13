@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function PoweredBySection() {
   return (
     <section
@@ -22,14 +24,12 @@ export default function PoweredBySection() {
               data-widget_type="image.default"
             >
               <div className="elementor-widget-container">
-                <img
+                <Image
                   alt=""
                   className="attachment-large size-large wp-image-211"
-                  decoding="async"
-                  height="48"
-                  loading="lazy"
+                  height={48}
                   src="/images/gym-icon.png"
-                  width="76"
+                  width={76}
                 />
               </div>
             </div>
@@ -159,16 +159,13 @@ export default function PoweredBySection() {
                       data-widget_type="image.default"
                     >
                       <div className="elementor-widget-container">
-                        <img
+                        <Image
                           alt=""
                           className="attachment-vive-gallery-masonry size-vive-gallery-masonry wp-image-1837"
-                          decoding="async"
-                          height="660"
-                          loading="lazy"
+                          height={660}
                           sizes="(max-width: 440px) 100vw, 440px"
                           src="/images/afro-athlete-woman-running-outdoors-9CEQYM8-440x660.jpg"
-                          srcSet="images/afro-athlete-woman-running-outdoors-9CEQYM8-440x660.jpg 440w, images/afro-athlete-woman-running-outdoors-9CEQYM8-200x300.jpg 200w, images/afro-athlete-woman-running-outdoors-9CEQYM8-600x900.jpg 600w, images/afro-athlete-woman-running-outdoors-9CEQYM8-147x220.jpg 147w, images/afro-athlete-woman-running-outdoors-9CEQYM8.jpg 683w"
-                          width="440"
+                          width={440}
                         />
                       </div>
                     </div>
@@ -211,16 +208,13 @@ export default function PoweredBySection() {
                       data-widget_type="image.default"
                     >
                       <div className="elementor-widget-container">
-                        <img
+                        <Image
                           alt=""
                           className="attachment-vive-gallery-masonry size-vive-gallery-masonry wp-image-1839"
-                          decoding="async"
-                          height="660"
-                          loading="lazy"
+                          height={660}
                           sizes="(max-width: 440px) 100vw, 440px"
                           src="/images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM-440x660.jpg"
-                          srcSet="images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM-440x660.jpg 440w, images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM-200x300.jpg 200w, images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM-600x900.jpg 600w, images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM-147x220.jpg 147w, images/couple-of-young-fitness-people-exercising-with-dum-HAN9UYM.jpg 683w"
-                          width="440"
+                          width={440}
                         />
                       </div>
                     </div>

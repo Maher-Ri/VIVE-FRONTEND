@@ -1,44 +1,26 @@
-﻿import HeadingSection from "./components/home/HeadingSection";
-import OurClassesSection from "./components/home/OurClassesSection";
-import ServicesSection from "./components/home/ServicesSection";
-import PoweredBySection from "./components/home/PoweredBySection";
-import GallerySection from "./components/home/GallerySection";
-import CustomersSection from "./components/home/CustomersSection";
-import PricingSection from "./components/home/PricingSection";
-import ScheduleSection from "./components/home/ScheduleSection";
-import ViveTrainerSection from "./components/home/ViveTrainerSection";
+﻿import { getHomePage } from './lib/homePage';
+import HomeContent from './HomeContent';
 
-export const metadata = {
-  title: 'Home 5 - Vive | Fitness & Gym',
-};
+export async function generateMetadata() {
+  const data = await getHomePage();
+  return {
+    title: data?.seo?.metaTitle ?? 'Home – Vive | Fitness & Gym',
+    description: data?.seo?.metaDescription ?? '',
+    keywords: data?.seo?.metaKeywords ?? '',
+  };
+}
 
-export default function HomePage() {
-   return (
-      <>
-        <div className="no-title" id="page-content-wrapper">
-          <div className="inner">
-            <div className="inner-wrapper">
-              <div className="sidebar-content fullwidth">
-                <div
-                  className="elementor elementor-1682"
-                  data-elementor-id="1682"
-                  data-elementor-type="wp-page"
-                >
-                  <HeadingSection />
-                  <OurClassesSection />
-                  <ServicesSection />
-                  <PoweredBySection />
-                  <GallerySection />
-                  <CustomersSection />
-                  <PricingSection />
-                  <ScheduleSection />
-                  <ViveTrainerSection />
-                </div>
-                <div className="comment_disable_clearer"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </>
-    );
+export default async function HomePage() {
+  const data = await getHomePage();
+  return (
+    <HomeContent
+      headingSection={data?.headingSection ?? null}
+      ourClassesSection={data?.ourClassesSection ?? null}
+      servicesSection={data?.servicesSection ?? null}
+      ourCustomersSection={data?.ourCustomersSection ?? null}
+      pricingSection={data?.pricingSection ?? null}
+      scheduleSection={data?.scheduleSection ?? null}
+      viveTrainerSection={data?.viveTrainerSection ?? null}
+    />
+  );
 }

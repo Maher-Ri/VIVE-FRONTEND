@@ -1,4 +1,8 @@
-export default function CustomersSection() {
+import Image from 'next/image';
+
+export default function CustomersSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-a38c864 elementor-section-full_width elementor-section-stretched elementor-section-height-default elementor-section-height-default"
@@ -22,16 +26,13 @@ export default function CustomersSection() {
               data-widget_type="image.default"
             >
               <div className="elementor-widget-container">
-                <img
-                  alt=""
+                <Image
+                  alt={section.leftImageAlt || ''}
                   className="attachment-vive-gallery-list size-vive-gallery-list wp-image-372"
-                  decoding="async"
-                  height="610"
-                  loading="lazy"
+                  height={610}
                   sizes="(max-width: 610px) 100vw, 610px"
-                  src="/images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-610x610.jpg"
-                  srcSet="images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-610x610.jpg 610w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-300x300.jpg 300w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-150x150.jpg 150w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-768x768.jpg 768w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-109x109.jpg 109w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-100x100.jpg 100w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-440x440.jpg 440w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-600x600.jpg 600w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-220x220.jpg 220w, images/woman-athlete-exercising-with-medicine-ball-PYB74ZY.jpg 1024w"
-                  width="610"
+                  src={section.leftImageUrl}
+                  width={610}
                 />
               </div>
             </div>
@@ -52,7 +53,7 @@ export default function CustomersSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Trusted by</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine1}</h2>
               </div>
             </div>
             <div
@@ -63,7 +64,7 @@ export default function CustomersSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Our Customers</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine2}</h2>
               </div>
             </div>
             <div
@@ -80,50 +81,25 @@ export default function CustomersSection() {
                     data-autoplay="1"
                     data-timer="8000"
                   >
-                    <div className="testimonial-block">
-                      <div className="inner-box">
-                        <div className="text">
-                          A good coach makes sure that they have the right incentive before taking
-                          on a client. Lorem Ipsum available, but the majority have suffered
-                          alteration in some form, by injected humour, or randomised words.
-                        </div>
-                        <div className="info-box">
-                          <div className="thumb">
-                            <img
-                              alt=""
-                              decoding="async"
-                              height="150"
-                              src="/images/trainer7-150x150.jpg"
-                              width="150"
-                            />
+                    {section.testimonials?.map((t, index) => (
+                      <div key={index} className="testimonial-block">
+                        <div className="inner-box">
+                          <div className="text">{t.quote}</div>
+                          <div className="info-box">
+                            <div className="thumb">
+                              <Image
+                                alt={t.thumbImageAlt || ''}
+                                height={150}
+                                src={t.thumbImageUrl}
+                                width={150}
+                              />
+                            </div>
+                            <h4 className="name">{t.name}</h4>
+                            <span className="designation">{t.designation}</span>
                           </div>
-                          <h4 className="name">Jonathan Smith</h4>
-                          <span className="designation">Athlete </span>
                         </div>
                       </div>
-                    </div>
-                    <div className="testimonial-block">
-                      <div className="inner-box">
-                        <div className="text">
-                          A good coach makes sure that they have the right incentive before taking
-                          on a client. Lorem Ipsum available, but the majority have suffered
-                          alteration in some form, by injected humour, or randomised words.
-                        </div>
-                        <div className="info-box">
-                          <div className="thumb">
-                            <img
-                              alt=""
-                              decoding="async"
-                              height="150"
-                              src="/images/trainer8-150x150.jpg"
-                              width="150"
-                            />
-                          </div>
-                          <h4 className="name">Samatha Jone</h4>
-                          <span className="designation">Athlete </span>
-                        </div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>

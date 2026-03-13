@@ -1,4 +1,8 @@
-export default function ScheduleSection() {
+import Image from 'next/image';
+
+export default function ScheduleSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-946860c elementor-section-full_width elementor-section-stretched elementor-section-height-default elementor-section-height-default"
@@ -29,7 +33,7 @@ export default function ScheduleSection() {
                   data-transition-delay="0"
                   data-transition-duration="800"
                 >
-                  <h2>Focus on</h2>
+                  <h2>{section.headingLine1}</h2>
                 </div>
               </div>
             </div>
@@ -48,7 +52,7 @@ export default function ScheduleSection() {
                   data-transition-delay="50"
                   data-transition-duration="800"
                 >
-                  <h2>Your</h2>
+                  <h2>{section.headingLine2}</h2>
                 </div>
               </div>
             </div>
@@ -67,7 +71,7 @@ export default function ScheduleSection() {
                   data-transition-delay="50"
                   data-transition-duration="800"
                 >
-                  <h2>Fitness</h2>
+                  <h2>{section.headingLine3}</h2>
                 </div>
               </div>
             </div>
@@ -86,7 +90,7 @@ export default function ScheduleSection() {
                   data-transition-delay="100"
                   data-transition-duration="800"
                 >
-                  <h2>not your</h2>
+                  <h2>{section.headingLine4}</h2>
                 </div>
               </div>
             </div>
@@ -105,7 +109,7 @@ export default function ScheduleSection() {
                   data-transition-delay="150"
                   data-transition-duration="800"
                 >
-                  <h2>Loss</h2>
+                  <h2>{section.headingLine5}</h2>
                 </div>
               </div>
             </div>
@@ -117,10 +121,7 @@ export default function ScheduleSection() {
               data-widget_type="text-editor.default"
             >
               <div className="elementor-widget-container">
-                <p>
-                  Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots
-                  in a piece of classical Latin literature.
-                </p>
+                <div dangerouslySetInnerHTML={{ __html: section.description }} />
               </div>
             </div>
             <div
@@ -134,10 +135,10 @@ export default function ScheduleSection() {
                 <div className="elementor-button-wrapper">
                   <a
                     className="elementor-button elementor-button-link elementor-size-sm elementor-animation-rotate"
-                    href="index.html"
+                    href={section.buttonUrl}
                   >
                     <span className="elementor-button-content-wrapper">
-                      <span className="elementor-button-text">Schedule a Workout</span>
+                      <span className="elementor-button-text">{section.buttonText}</span>
                     </span>
                   </a>
                 </div>
@@ -160,16 +161,13 @@ export default function ScheduleSection() {
               data-widget_type="image.default"
             >
               <div className="elementor-widget-container">
-                <img
-                  alt=""
+                <Image
+                  alt={section.imageAlt || ''}
                   className="attachment-large size-large wp-image-1007"
-                  decoding="async"
-                  height="683"
-                  loading="lazy"
+                  height={683}
                   sizes="(max-width: 1024px) 100vw, 1024px"
-                  src="/images/stretched-runner.png"
-                  srcSet="images/stretched-runner.png 1024w, images/stretched-runner-300x200.png 300w, images/stretched-runner-768x512.png 768w, images/stretched-runner-700x466.png 700w, images/stretched-runner-440x293.png 440w, images/stretched-runner-600x400.png 600w, images/stretched-runner-330x220.png 330w"
-                  width="1024"
+                  src={section.imageUrl}
+                  width={1024}
                 />
               </div>
             </div>

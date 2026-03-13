@@ -1,4 +1,8 @@
-export default function ViveTrainerSection() {
+import Image from 'next/image';
+
+export default function ViveTrainerSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-6924c51 elementor-section-full_width elementor-section-stretched elementor-section-height-default elementor-section-height-default"
@@ -23,116 +27,30 @@ export default function ViveTrainerSection() {
             >
               <div className="elementor-widget-container">
                 <div className="vive-gallery-grid-content-wrapper layout-vive-five-cols has-no-space">
-                  <div
-                    className="gallery-grid-item disable_all vive-five-cols smoove fade-in"
-                    data-delay="150"
-                    data-minwidth="5000"
-                    data-opacity="0"
-                  >
-                    <a
-                      className="vive_gallery_lightbox"
-                      data-rel="tg_gallery915c1b6"
-                      data-thumb="images/women-exercising-on-treadmill-2021-04-05-23-17-40-utc-300x300.jpg"
-                      href="/images/women-exercising-on-treadmill-2021-04-05-23-17-40-utc.jpg"
+                  {section.galleryItems?.map((item, index) => (
+                    <div
+                      key={index}
+                      className={`gallery-grid-item disable_all vive-five-cols smoove fade-in${index === section.galleryItems.length - 1 ? ' last' : ''}`}
+                      data-delay={(index + 1) * 150}
+                      data-minwidth="5000"
+                      data-opacity="0"
                     >
-                      <img
-                        alt=""
-                        className=""
-                        decoding="async"
-                        height="610"
-                        src="/images/women-exercising-on-treadmill-2021-04-05-23-17-40-utc-610x610.jpg"
-                        width="610"
-                      />
-                    </a>
-                  </div>
-                  <div
-                    className="gallery-grid-item disable_all vive-five-cols smoove fade-in"
-                    data-delay="300"
-                    data-minwidth="5000"
-                    data-opacity="0"
-                  >
-                    <a
-                      className="vive_gallery_lightbox"
-                      data-rel="tg_gallery915c1b6"
-                      data-thumb="images/sporty-woman-with-barbell-in-a-gym-PYRQHD7-300x300.jpg"
-                      href="/images/sporty-woman-with-barbell-in-a-gym-PYRQHD7.jpg"
-                    >
-                      <img
-                        alt=""
-                        className=""
-                        decoding="async"
-                        height="610"
-                        src="/images/sporty-woman-with-barbell-in-a-gym-PYRQHD7-610x610.jpg"
-                        width="610"
-                      />
-                    </a>
-                  </div>
-                  <div
-                    className="gallery-grid-item disable_all vive-five-cols smoove fade-in"
-                    data-delay="450"
-                    data-minwidth="5000"
-                    data-opacity="0"
-                  >
-                    <a
-                      className="vive_gallery_lightbox"
-                      data-rel="tg_gallery915c1b6"
-                      data-thumb="images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-300x300.jpg"
-                      href="/images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT.jpg"
-                    >
-                      <img
-                        alt=""
-                        className=""
-                        decoding="async"
-                        height="610"
-                        src="/images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-610x610.jpg"
-                        width="610"
-                      />
-                    </a>
-                  </div>
-                  <div
-                    className="gallery-grid-item disable_all vive-five-cols smoove fade-in"
-                    data-delay="600"
-                    data-minwidth="5000"
-                    data-opacity="0"
-                  >
-                    <a
-                      className="vive_gallery_lightbox"
-                      data-rel="tg_gallery915c1b6"
-                      data-thumb="images/woman-jogging-outdoors-in-the-fall-2021-04-02-20-48-01-utc-300x300.jpg"
-                      href="/images/woman-jogging-outdoors-in-the-fall-2021-04-02-20-48-01-utc.jpg"
-                    >
-                      <img
-                        alt=""
-                        className=""
-                        decoding="async"
-                        height="610"
-                        src="/images/woman-jogging-outdoors-in-the-fall-2021-04-02-20-48-01-utc-610x610.jpg"
-                        width="610"
-                      />
-                    </a>
-                  </div>
-                  <div
-                    className="gallery-grid-item disable_all vive-five-cols last smoove fade-in"
-                    data-delay="750"
-                    data-minwidth="5000"
-                    data-opacity="0"
-                  >
-                    <a
-                      className="vive_gallery_lightbox"
-                      data-rel="tg_gallery915c1b6"
-                      data-thumb="images/personal-trainer-with-woman-in-the-gym-PJJX4BW-300x300.jpg"
-                      href="/images/personal-trainer-with-woman-in-the-gym-PJJX4BW.jpg"
-                    >
-                      <img
-                        alt=""
-                        className=""
-                        decoding="async"
-                        height="610"
-                        src="/images/personal-trainer-with-woman-in-the-gym-PJJX4BW-610x610.jpg"
-                        width="610"
-                      />
-                    </a>
-                  </div>
+                      <a
+                        className="vive_gallery_lightbox"
+                        data-rel="tg_gallery915c1b6"
+                        data-thumb={item.thumbnailUrl}
+                        href={item.imageUrl}
+                      >
+                        <Image
+                          alt={item.imageAlt || ''}
+                          className=""
+                          height={610}
+                          src={item.imageUrl}
+                          width={610}
+                        />
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -144,7 +62,7 @@ export default function ViveTrainerSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">@vivetrainer</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.heading}</h2>
               </div>
             </div>
           </div>

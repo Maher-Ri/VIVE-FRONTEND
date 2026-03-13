@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function ClassesContent() {
   return (
     <>
@@ -113,7 +115,7 @@ export default function ClassesContent() {
                                     <div className="elementor-widget-wrap elementor-element-populated">
                                        <div className="elementor-element elementor-element-16a7ee5 elementor-widget__width-auto elementor-widget elementor-widget-image" data-element_type="widget" data-id="16a7ee5" data-settings='{"vive_ext_is_smoove":"true","vive_ext_smoove_disable":"769","vive_ext_smoove_duration":1200,"vive_ext_smoove_scalex":{"unit":"px","size":0.6999999999999999555910790149937383830547332763671875,"sizes":[]},"vive_ext_smoove_scaley":{"unit":"px","size":0.6999999999999999555910790149937383830547332763671875,"sizes":[]},"vive_ext_smoove_translatey":{"unit":"px","size":50,"sizes":[]},"vive_image_is_animation":"false","vive_ext_link_sidemenu":"false","vive_ext_link_fullmenu":"false","vive_ext_is_sticky":"false","vive_ext_is_scrollme":"false","vive_ext_smoove_rotatex":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_rotatey":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_rotatez":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_translatex":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_translatez":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_skewx":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_skewy":{"unit":"px","size":0,"sizes":[]},"vive_ext_smoove_transform_originx":{"unit":"px","size":50,"sizes":[]},"vive_ext_smoove_transform_originy":{"unit":"px","size":50,"sizes":[]},"vive_ext_smoove_perspective":{"unit":"px","size":1000,"sizes":[]},"vive_ext_is_parallax_mouse":"false","vive_ext_is_infinite":"false","vive_ext_is_fadeout_animation":"false"}' data-widget_type="image.default">
                                           <div className="elementor-widget-container">
-                                             <img alt="" className="attachment-large size-large wp-image-211" decoding="async" height="48" loading="lazy" src="/images/gym-icon.png" width="76"/>
+                                             <Image alt="" className="attachment-large size-large wp-image-211" height={48} src="/images/gym-icon.png" width={76} />
                                           </div>
                                        </div>
                                        <div className="elementor-element elementor-element-8788d60 elementor-widget elementor-widget-heading" data-element_type="widget" data-id="8788d60" data-settings='{"vive_ext_link_sidemenu":"false","vive_ext_link_fullmenu":"false","vive_ext_is_sticky":"false","vive_ext_is_scrollme":"false","vive_ext_is_parallax_mouse":"false","vive_ext_is_infinite":"false","vive_ext_is_fadeout_animation":"false"}' data-widget_type="heading.default">

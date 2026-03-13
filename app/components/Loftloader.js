@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Loftloader() {
   return (
     <>
@@ -6,7 +8,7 @@ export default function Loftloader() {
          <div className="loader-inner">
             <div id="loader">
                <div className="imgloading-container"><span style={{backgroundImage: 'url(/images/logo-white-big.png)'}}></span></div>
-               <img alt="loader image" className="skip-lazy" data-no-lazy="1" height="60" src="/images/logo-white-big.png" width="118"/>
+               <Image alt="loader image" className="skip-lazy" height={60} src="/images/logo-white-big.png" width={118} />
             </div>
          </div>
          <div className="loader-close-button" style={{display: 'none'}}><span className="screen-reader-text">Close</span></div>

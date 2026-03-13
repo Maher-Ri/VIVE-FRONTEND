@@ -1,4 +1,8 @@
-export default function HeadingSection() {
+import Image from 'next/image';
+
+export default function HeadingSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-f3dc1e3 elementor-section-height-min-height elementor-section-items-top elementor-section-content-top elementor-section-stretched elementor-section-boxed elementor-section-height-default"
@@ -38,16 +42,13 @@ export default function HeadingSection() {
               data-widget_type="image.default"
             >
               <div className="elementor-widget-container">
-                <img
-                  alt=""
+                <Image
+                  alt={section.leftImageAlt || ''}
                   className="attachment-medium_large size-medium_large wp-image-1691"
-                  decoding="async"
-                  height="1152"
-                  loading="lazy"
+                  height={1152}
                   sizes="(max-width: 768px) 100vw, 768px"
-                  src="/images/fitness-woman-2021-04-02-20-21-14-utc-768x1152.jpg"
-                  srcSet="images/fitness-woman-2021-04-02-20-21-14-utc-768x1152.jpg 768w, images/fitness-woman-2021-04-02-20-21-14-utc-200x300.jpg 200w, images/fitness-woman-2021-04-02-20-21-14-utc-683x1024.jpg 683w, images/fitness-woman-2021-04-02-20-21-14-utc-440x660.jpg 440w, images/fitness-woman-2021-04-02-20-21-14-utc-600x900.jpg 600w, images/fitness-woman-2021-04-02-20-21-14-utc-147x220.jpg 147w, images/fitness-woman-2021-04-02-20-21-14-utc.jpg 800w"
-                  width="768"
+                  src={section.leftImageUrl}
+                  width={768}
                 />
               </div>
             </div>
@@ -71,7 +72,7 @@ export default function HeadingSection() {
                 <style>{`/*! elementor - v3.21.0 - 08-05-2024 */
                   .elementor-heading-title{padding:0;margin:0;line-height:1}.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}.elementor-widget-heading .elementor-heading-title.elementor-size-small{font-size:15px}.elementor-widget-heading .elementor-heading-title.elementor-size-medium{font-size:19px}.elementor-widget-heading .elementor-heading-title.elementor-size-large{font-size:29px}.elementor-widget-heading .elementor-heading-title.elementor-size-xl{font-size:39px}.elementor-widget-heading .elementor-heading-title.elementor-size-xxl{font-size:59px}
                 `}</style>
-                <h2 className="elementor-heading-title elementor-size-default">Speak</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine1}</h2>
               </div>
             </div>
             <div
@@ -82,7 +83,7 @@ export default function HeadingSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Fitness</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine2}</h2>
               </div>
             </div>
             <div
@@ -93,7 +94,7 @@ export default function HeadingSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">With Your</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine3}</h2>
               </div>
             </div>
             <div
@@ -107,9 +108,9 @@ export default function HeadingSection() {
                 <div className="themegoods-animated-headline text-alignment-left" data-animation="zoom">
                   <h2 className="animated-headline ah-headline">
                     <span className="ah-words-wrapper">
-                      <b className="is-visible">Work</b>
-                      <b>Wellbeing</b>
-                      <b>Body</b>
+                      {section.animatedWords?.map((word, i) => (
+                        <b key={word} className={i === 0 ? 'is-visible' : ''}>{word}</b>
+                      ))}
                     </span>
                   </h2>
                 </div>
@@ -135,7 +136,7 @@ export default function HeadingSection() {
                 <style>{`/*! elementor - v3.21.0 - 08-05-2024 */
                   .elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:#69727d;color:#fff}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap{color:#69727d;border:3px solid;background-color:transparent}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap{margin-top:8px}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap-letter{width:1em;height:1em}.elementor-widget-text-editor .elementor-drop-cap{float:left;text-align:center;line-height:1;font-size:50px}.elementor-widget-text-editor .elementor-drop-cap-letter{display:inline-block}
                 `}</style>
-                <p>Powered by fitness &amp; inspired by helping others</p>
+                <p>{section.description}</p>
               </div>
             </div>
             <div
@@ -146,16 +147,13 @@ export default function HeadingSection() {
               data-widget_type="image.default"
             >
               <div className="elementor-widget-container">
-                <img
-                  alt=""
+                <Image
+                  alt={section.rightImageAlt || ''}
                   className="attachment-medium_large size-medium_large wp-image-377"
-                  decoding="async"
-                  height="768"
-                  loading="lazy"
+                  height={768}
                   sizes="(max-width: 768px) 100vw, 768px"
-                  src="/images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-768x768.jpg"
-                  srcSet="images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-768x768.jpg 768w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-300x300.jpg 300w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-150x150.jpg 150w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-109x109.jpg 109w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-100x100.jpg 100w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-440x440.jpg 440w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-610x610.jpg 610w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-600x600.jpg 600w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-220x220.jpg 220w, images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT.jpg 1024w"
-                  width="768"
+                  src={section.rightImageUrl}
+                  width={768}
                 />
               </div>
             </div>

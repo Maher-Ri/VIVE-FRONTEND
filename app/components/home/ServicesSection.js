@@ -1,4 +1,6 @@
-export default function ServicesSection() {
+export default function ServicesSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-faa80d0 elementor-section-full_width elementor-section-stretched elementor-section-height-default elementor-section-height-default"
@@ -32,54 +34,18 @@ export default function ServicesSection() {
                     data-stage-padding="60"
                     data-timer="8000"
                   >
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/woman-training-with-dumbbells-in-the-gym-2021-07-15-16-56-12-utc-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Aerobic</h3>
-                        <div className="service-carousel-desc">We support businesses through periods of expansion, succession.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
+                    {section.items?.map((item, index) => (
+                      <div key={index} className="item">
+                        <div className="item-bg" style={{ backgroundImage: `url(${item.backgroundImageUrl})` }}></div>
+                        <div className="item-content">
+                          <h3 className="service-carousel-title">{item.title}</h3>
+                          <div className="service-carousel-desc">{item.description}</div>
+                          {item.buttonText && (
+                            <a className="service-carousel-button button" href={item.buttonUrl || '#'}>{item.buttonText}</a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/woman-athlete-exercising-with-medicine-ball-PYB74ZY-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Training</h3>
-                        <div className="service-carousel-desc">In a professional context it often happens that private or corporate clients.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
-                      </div>
-                    </div>
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/african-bodybuilder-exercising-with-dumbbells-PYYBBGT-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Body Builder</h3>
-                        <div className="service-carousel-desc">There are many variations of passages of Lorem Ipsum available.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
-                      </div>
-                    </div>
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/sportsman-and-smiling-sportswoman-doing-plank-and-2021-06-08-01-37-28-utc-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Yoga</h3>
-                        <div className="service-carousel-desc">We support businesses through periods of expansion, succession.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
-                      </div>
-                    </div>
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/young-cyclist-man-setting-timer-on-bicycle-in-spor-JZCPRHT-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Cycling</h3>
-                        <div className="service-carousel-desc">There are many variations of passages of Lorem Ipsum available.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
-                      </div>
-                    </div>
-                    <div className="item">
-                      <div className="item-bg" style={{ backgroundImage: "url(/images/woman-training-with-dumbbells-in-the-gym-2021-07-15-16-56-14-utc-660x770.jpg)" }}></div>
-                      <div className="item-content">
-                        <h3 className="service-carousel-title">Fitness</h3>
-                        <div className="service-carousel-desc">We support businesses through periods of expansion, succession.</div>
-                        <a className="service-carousel-button button" href="index.html">Learn More</a>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>

@@ -1,6 +1,39 @@
 const SETTINGS_API_URL =
   process.env.SETTINGS_API_URL ?? 'https://localhost:5000/api/vivecms/v1/settings';
 
+const CMS_BASE_URL = process.env.CMS_BASE_URL ?? 'https://localhost:5000';
+
+/**
+ * Prepends CMS_BASE_URL to any relative image path (starting with /).
+ * Navigation URL fields (item.url, sub.url, etc.) are intentionally left unchanged.
+ */
+function prefixImageUrls(data) {
+  const p = (url) => (url?.startsWith('/') ? `${CMS_BASE_URL}${url}` : (url ?? ''));
+
+  return {
+    ...data,
+    navbar: data.navbar
+      ? {
+          ...data.navbar,
+          logoImageUrl: p(data.navbar.logoImageUrl),
+          items: data.navbar.items?.map((item) => ({
+            ...item,
+            megaMenuPreviews: item.megaMenuPreviews?.map((preview) => ({
+              ...preview,
+              previewImageUrl: p(preview.previewImageUrl),
+            })) ?? [],
+          })) ?? [],
+        }
+      : null,
+    footer: data.footer
+      ? {
+          ...data.footer,
+          logoImageUrl: p(data.footer.logoImageUrl),
+        }
+      : null,
+  };
+}
+
 /**
  * Fetches navbar and footer settings from the Optimizely CMS API.
  * Results are cached and revalidated every hour via Next.js fetch cache.
@@ -19,7 +52,8 @@ export async function getSiteSettings() {
       throw new Error(`Settings API responded with status ${res.status}`);
     }
 
-    return await res.json();
+    const data = await res.json();
+    return prefixImageUrls(data);
   } catch (err) {
     console.error('[getSiteSettings] Failed to fetch site settings:', err.message);
     return null;

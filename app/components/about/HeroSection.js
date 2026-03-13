@@ -1,10 +1,13 @@
-export default function HeroSection() {
+export default function HeroSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-51a4cff elementor-section-height-min-height elementor-section-items-top elementor-section-stretched elementor-section-boxed elementor-section-height-default"
       data-element_type="section"
       data-id="51a4cff"
       data-settings='{"stretch_section":"section-stretched","background_background":"classic","vive_ext_is_background_parallax":"false","vive_ext_is_background_on_scroll":"false"}'
+      style={section.backgroundImageUrl ? { backgroundImage: `url(${section.backgroundImageUrl})` } : undefined}
     >
       <div className="elementor-container elementor-column-gap-default">
         <div
@@ -33,7 +36,7 @@ export default function HeroSection() {
                 <style>{`/*! elementor - v3.21.0 - 08-05-2024 */
                   .elementor-heading-title{padding:0;margin:0;line-height:1}.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}.elementor-widget-heading .elementor-heading-title.elementor-size-small{font-size:15px}.elementor-widget-heading .elementor-heading-title.elementor-size-medium{font-size:19px}.elementor-widget-heading .elementor-heading-title.elementor-size-large{font-size:29px}.elementor-widget-heading .elementor-heading-title.elementor-size-xl{font-size:39px}.elementor-widget-heading .elementor-heading-title.elementor-size-xxl{font-size:59px}
                 `}</style>
-                <h2 className="elementor-heading-title elementor-size-default">Speak</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine1}</h2>
               </div>
             </div>
             <div
@@ -44,7 +47,7 @@ export default function HeroSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Fitness</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine2}</h2>
               </div>
             </div>
             <div
@@ -55,7 +58,7 @@ export default function HeroSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">With Your</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine3}</h2>
               </div>
             </div>
             <div
@@ -69,9 +72,9 @@ export default function HeroSection() {
                 <div className="themegoods-animated-headline text-alignment-left" data-animation="zoom">
                   <h2 className="animated-headline ah-headline">
                     <span className="ah-words-wrapper">
-                      <b className="is-visible">Work</b>
-                      <b>Wellbeing</b>
-                      <b>Body</b>
+                      {section.animatedWords?.map((word, i) => (
+                        <b key={word} className={i === 0 ? 'is-visible' : ''}>{word}</b>
+                      ))}
                     </span>
                   </h2>
                 </div>

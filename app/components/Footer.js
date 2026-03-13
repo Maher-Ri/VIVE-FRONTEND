@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Footer({ footer }) {
   if (!footer?.isVisible) return null;
 
@@ -11,7 +13,7 @@ export default function Footer({ footer }) {
                         <div className="elementor-widget-wrap elementor-element-populated">
                            <div className="elementor-element elementor-element-db8a12a elementor-widget elementor-widget-image" data-element_type="widget" data-id="db8a12a" data-settings='{"vive_image_is_animation":"false","vive_ext_link_sidemenu":"false","vive_ext_link_fullmenu":"false","vive_ext_is_sticky":"false","vive_ext_is_scrollme":"false","vive_ext_is_smoove":"false","vive_ext_is_parallax_mouse":"false","vive_ext_is_infinite":"false","vive_ext_is_fadeout_animation":"false"}' data-widget_type="image.default">
                               <div className="elementor-widget-container">
-                                 <img alt={footer.logoImageAlt} className="attachment-large size-large wp-image-995" height="120" src={footer.logoImageUrl} width="236" />
+                                 <Image alt={footer.logoImageAlt} className="attachment-large size-large wp-image-995" height={120} src={footer.logoImageUrl} width={236} />
                               </div>
                            </div>
                         </div>

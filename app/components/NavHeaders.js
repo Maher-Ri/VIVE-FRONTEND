@@ -1,4 +1,6 @@
-﻿// Renders the mega-menu preview image grid for items with hasMegaMenu: true.
+﻿import Image from 'next/image';
+
+// Renders the mega-menu preview image grid for items with hasMegaMenu: true.
 // Previews are shown in rows of 5 (elementor-col-20 = 20% width each).
 function MegaMenuGrid({ previews }) {
   const rows = [];
@@ -47,12 +49,12 @@ function MegaMenuGrid({ previews }) {
                             >
                               <div className="elementor-widget-container">
                                 <a href={preview.url}>
-                                  <img
+                                  <Image
                                     alt={preview.previewImageAlt}
-                                    height="350"
-                                    width="350"
+                                    height={350}
+                                    width={350}
                                     src={preview.previewImageUrl}
-                                    loading={rowIdx === 0 && colIdx === 0 ? 'eager' : 'lazy'}
+                                    priority={rowIdx === 0 && colIdx === 0}
                                   />
                                 </a>
                               </div>
@@ -167,12 +169,12 @@ function NavInner({ navbar, menuId }) {
                    .elementor-widget-image{text-align:center}.elementor-widget-image a{display:inline-block}.elementor-widget-image a img[src$=".svg"]{width:48px}.elementor-widget-image img{vertical-align:middle;display:inline-block}
                 `}</style>
                 <a href={navbar.logoLinkUrl}>
-                  <img
+                  <Image
                     alt={navbar.logoImageAlt}
                     className="attachment-large size-large wp-image-31"
-                    height="68"
+                    height={68}
                     src={navbar.logoImageUrl}
-                    width="132"
+                    width={132}
                   />
                 </a>
               </div>
@@ -226,12 +228,12 @@ function NavInner({ navbar, menuId }) {
                   <div className="vive-cart-wrapper">
                     <a className="vive-cart-mini-cart-link" href="/" title="View Cart">
                       <div className="vive-cart-counter">0</div>
-                      <img
+                      <Image
                         alt="View Cart"
                         className="vive-cart-icon-image"
-                        height="71"
+                        height={71}
                         src="/images/shop-bag-icon.png"
-                        width="51"
+                        width={51}
                       />
                     </a>
                   </div>

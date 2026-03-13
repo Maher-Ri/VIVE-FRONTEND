@@ -1,4 +1,6 @@
-export default function OurClassesSection() {
+export default function OurClassesSection({ section }) {
+  if (!section?.isVisible) return null;
+
   return (
     <section
       className="elementor-section elementor-top-section elementor-element elementor-element-281f7df elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default"
@@ -22,7 +24,7 @@ export default function OurClassesSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Our Classes</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine1}</h2>
               </div>
             </div>
             <div
@@ -33,7 +35,7 @@ export default function OurClassesSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">Health is a</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine2}</h2>
               </div>
             </div>
             <div
@@ -44,7 +46,7 @@ export default function OurClassesSection() {
               data-widget_type="heading.default"
             >
               <div className="elementor-widget-container">
-                <h2 className="elementor-heading-title elementor-size-default">priority here</h2>
+                <h2 className="elementor-heading-title elementor-size-default">{section.headingLine3}</h2>
               </div>
             </div>
           </div>
@@ -64,12 +66,7 @@ export default function OurClassesSection() {
               data-widget_type="text-editor.default"
             >
               <div className="elementor-widget-container">
-                <p>
-                  Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in
-                  a piece of classical Latin literature from 45 BC, making it over 2000 years old.
-                  Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia.
-                  Bonorum et Malorum&quot;ery popular.
-                </p>
+                <div dangerouslySetInnerHTML={{ __html: section.description }} />
               </div>
             </div>
           </div>

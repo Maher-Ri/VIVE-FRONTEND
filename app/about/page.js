@@ -1,37 +1,24 @@
-import HeroSection from "../components/about/HeroSection";
-import CheckoutSection from "../components/about/CheckoutSection";
-import ProcessSection from "../components/about/ProcessSection";
-import ScheduleSection from "../components/about/ScheduleSection";
-import ViveTrainerSection from "../components/about/ViveTrainerSection";
+import { getAboutPage } from '../lib/aboutPage';
+import AboutContent from './AboutContent';
 
-export const metadata = {
-  title: 'About Us – Vive | Fitness & Gym',
-};
+export async function generateMetadata() {
+  const data = await getAboutPage();
+  return {
+    title: data?.seo?.metaTitle ?? 'About Us – Vive | Fitness & Gym',
+    description: data?.seo?.metaDescription ?? '',
+    keywords: data?.seo?.metaKeywords ?? '',
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const data = await getAboutPage();
   return (
-    <>
-          <div className="no-title" id="page-content-wrapper">
-            <div className="inner">
-              <div className="inner-wrapper">
-                <div className="sidebar-content fullwidth">
-                  <div className="elementor elementor-3202" data-elementor-id="3202" data-elementor-type="wp-page">
-                    {/* section 1 : HEADER SECTION */}
-                    <HeroSection />
-                    {/* section 2 : CHECKOUT SECTION */}
-                    <CheckoutSection />
-                    {/* section 3 : PROCESS SECTION */}
-                    <ProcessSection />
-                    {/* section 4 : SCHEDULE SECTION */}
-                    <ScheduleSection />
-                    {/* section 5 : VIVETRAINER SECTION */}
-                    <ViveTrainerSection />
-                  </div>
-                  <div className="comment_disable_clearer"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </>
+    <AboutContent
+      headerSection={data?.headerSection ?? null}
+      checkoutSection={data?.checkoutSection ?? null}
+      processSection={data?.processSection ?? null}
+      scheduleSection={data?.scheduleSection ?? null}
+      viveTrainerSection={data?.viveTrainerSection ?? null}
+    />
   );
 }
